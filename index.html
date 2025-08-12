@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Calculadora Gráfica</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <div class="calculator-container">
+        <!-- Header -->
+        <div class="calculator-header">
+            <div class="calculator-title">
+                <i class="fas fa-calculator"></i>
+                <span>Calculadora</span>
+            </div>
+            <div class="calculator-controls">
+                <button class="control-btn" id="minimizeBtn" title="Minimizar">
+                    <i class="fas fa-minus"></i>
+                </button>
+                <button class="control-btn" id="maximizeBtn" title="Maximizar">
+                    <i class="fas fa-expand"></i>
+                </button>
+                <button class="control-btn close-btn" id="closeBtn" title="Cerrar">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- Display -->
+        <div class="calculator-display">
+            <div class="display-history" id="displayHistory"></div>
+            <div class="display-current" id="displayCurrent">0</div>
+        </div>
+
+        <!-- Buttons -->
+        <div class="calculator-buttons">
+            <!-- Row 1 -->
+            <button class="btn function-btn" data-action="clear" title="Borrar todo">
+                <i class="fas fa-eraser"></i>
+            </button>
+            <button class="btn function-btn" data-action="backspace" title="Borrar último">
+                <i class="fas fa-backspace"></i>
+            </button>
+            <button class="btn function-btn" data-action="percent" title="Porcentaje">%</button>
+            <button class="btn operator-btn" data-action="divide" title="Dividir">
+                <i class="fas fa-divide"></i>
+            </button>
+
+            <!-- Row 2 -->
+            <button class="btn number-btn" data-number="7">7</button>
+            <button class="btn number-btn" data-number="8">8</button>
+            <button class="btn number-btn" data-number="9">9</button>
+            <button class="btn operator-btn" data-action="multiply" title="Multiplicar">
+                <i class="fas fa-times"></i>
+            </button>
+
+            <!-- Row 3 -->
+            <button class="btn number-btn" data-number="4">4</button>
+            <button class="btn number-btn" data-number="5">5</button>
+            <button class="btn number-btn" data-number="6">6</button>
+            <button class="btn operator-btn" data-action="subtract" title="Restar">
+                <i class="fas fa-minus"></i>
+            </button>
+
+            <!-- Row 4 -->
+            <button class="btn number-btn" data-number="1">1</button>
+            <button class="btn number-btn" data-number="2">2</button>
+            <button class="btn number-btn" data-number="3">3</button>
+            <button class="btn operator-btn" data-action="add" title="Sumar">
+                <i class="fas fa-plus"></i>
+            </button>
+
+            <!-- Row 5 -->
+            <button class="btn number-btn" data-number="0" style="grid-column: span 2;">0</button>
+            <button class="btn number-btn" data-number="." title="Punto decimal">.</button>
+            <button class="btn equals-btn" data-action="equals" title="Calcular">
+                <i class="fas fa-equals"></i>
+            </button>
+        </div>
+
+        <!-- Scientific Functions -->
+        <div class="scientific-panel" id="scientificPanel">
+            <button class="btn scientific-btn" data-action="sqrt" title="Raíz cuadrada">
+                <i class="fas fa-square-root-alt"></i>
+            </button>
+            <button class="btn scientific-btn" data-action="square" title="Elevar al cuadrado">
+                <i class="fas fa-superscript"></i>
+            </button>
+            <button class="btn scientific-btn" data-action="reciprocal" title="Recíproco">
+                1/x
+            </button>
+            <button class="btn scientific-btn" data-action="negate" title="Cambiar signo">
+                ±
+            </button>
+        </div>
+
+        <!-- History Panel -->
+        <div class="history-panel" id="historyPanel">
+            <div class="history-header">
+                <h3><i class="fas fa-history"></i> Historial</h3>
+                <button class="clear-history-btn" id="clearHistoryBtn" title="Limpiar historial">
+                    <i class="fas fa-trash"></i>
+                </button>
+            </div>
+            <div class="history-list" id="historyList">
+                <!-- History items will be added here -->
+            </div>
+        </div>
+
+        <!-- Toggle Buttons -->
+        <div class="toggle-buttons">
+            <button class="toggle-btn active" id="basicToggle" title="Calculadora básica">
+                <i class="fas fa-calculator"></i>
+            </button>
+            <button class="toggle-btn" id="scientificToggle" title="Funciones científicas">
+                <i class="fas fa-flask"></i>
+            </button>
+            <button class="toggle-btn" id="historyToggle" title="Ver historial">
+                <i class="fas fa-history"></i>
+            </button>
+        </div>
+    </div>
+
+    <!-- About Modal -->
+    <div class="modal" id="aboutModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3><i class="fas fa-info-circle"></i> Acerca de</h3>
+                <button class="modal-close" id="closeAboutModal">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="modal-body">
+                <div class="about-info">
+                    <h4>Calculadora Gráfica v1.0.0</h4>
+                    <p>Una calculadora moderna con interfaz gráfica desarrollada con Electron.</p>
+                    <div class="features">
+                        <h5>Características:</h5>
+                        <ul>
+                            <li>Operaciones básicas (suma, resta, multiplicación, división)</li>
+                            <li>Funciones científicas (raíz cuadrada, potencia, recíproco)</li>
+                            <li>Historial de cálculos</li>
+                            <li>Interfaz moderna y responsive</li>
+                            <li>Atajos de teclado</li>
+                        </ul>
+                    </div>
+                    <div class="shortcuts">
+                        <h5>Atajos de teclado:</h5>
+                        <ul>
+                            <li><kbd>Ctrl+N</kbd> Nueva calculación</li>
+                            <li><kbd>Ctrl+H</kbd> Mostrar historial</li>
+                            <li><kbd>Ctrl+Q</kbd> Salir</li>
+                            <li><kbd>Enter</kbd> Calcular</li>
+                            <li><kbd>Escape</kbd> Borrar</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="calculator.js"></script>
+</body>
+</html> 
